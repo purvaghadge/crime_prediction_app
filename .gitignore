@@ -1,0 +1,8 @@
+crime_data.csv
+crime_prediction_model.pkl
+crime_label_encoder.pkl
+__pycache__/
+*.pyc   
+district_label_encoder.pkl
+import_csv_to_db.py
+utils.py

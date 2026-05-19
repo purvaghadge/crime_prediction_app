@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_91b04cee34f8dd1a3a18079cce91ea6a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <script>window.map = map;</script>
+    
+            <div class="folium-map" id="map_91b04cee34f8dd1a3a18079cce91ea6a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_91b04cee34f8dd1a3a18079cce91ea6a = L.map(
+                "map_91b04cee34f8dd1a3a18079cce91ea6a",
+                {
+                    center: [41.6, -87.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_91b04cee34f8dd1a3a18079cce91ea6a);
+
+            
+
+        
+    
+            var tile_layer_22e76ae19750e01c1c26faf58daea755 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_22e76ae19750e01c1c26faf58daea755.addTo(map_91b04cee34f8dd1a3a18079cce91ea6a);
+        
+    
+            var circle_marker_7e532a85ca1127c2790dcec5a57d833b = L.circleMarker(
+                [41.6, -87.5],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 3}
+            ).addTo(map_91b04cee34f8dd1a3a18079cce91ea6a);
+        
+    
+        var popup_d924cf237ac7be5c2d8b7f6311928361 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ffd25f4e72006c900e015c8855fe1ba = $(`<div id="html_1ffd25f4e72006c900e015c8855fe1ba" style="width: 100.0%; height: 100.0%;">         <b>Predicted Crime:</b> ASSAULT<br>         <b>District:</b> 5<br>         <b>Latitude:</b> 41.6<br>         <b>Longitude:</b> -87.5         </div>`)[0];
+                popup_d924cf237ac7be5c2d8b7f6311928361.setContent(html_1ffd25f4e72006c900e015c8855fe1ba);
+            
+        
+
+        circle_marker_7e532a85ca1127c2790dcec5a57d833b.bindPopup(popup_d924cf237ac7be5c2d8b7f6311928361)
+        ;
+
+        
+    
+    
+                var lat_lng_popup_0145ca73a25704e14a8456fc46e9e8e2 = L.popup();
+                function latLngPop(e) {
+                    lat_lng_popup_0145ca73a25704e14a8456fc46e9e8e2
+                        .setLatLng(e.latlng)
+                        .setContent("Latitude: " + e.latlng.lat.toFixed(4) +
+                                    "<br>Longitude: " + e.latlng.lng.toFixed(4))
+                        .openOn(map_91b04cee34f8dd1a3a18079cce91ea6a);
+                    }
+                map_91b04cee34f8dd1a3a18079cce91ea6a.on('click', latLngPop);
+            
+    
+            var marker_471e81b5393478292f1418b41d770a9d = L.marker(
+                [41.6, -87.5],
+                {
+}
+            ).addTo(map_91b04cee34f8dd1a3a18079cce91ea6a);
+        
+    
+        var popup_b1126520cf0dfc2077bcce78456adf22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_34a8c6ab23ae80a2b68a75a4dd033e36 = $(`<div id="html_34a8c6ab23ae80a2b68a75a4dd033e36" style="width: 100.0%; height: 100.0%;">         Crime: ASSAULT<br>         District: 5<br>         Latitude: 41.6<br>         Longitude: -87.5         </div>`)[0];
+                popup_b1126520cf0dfc2077bcce78456adf22.setContent(html_34a8c6ab23ae80a2b68a75a4dd033e36);
+            
+        
+
+        marker_471e81b5393478292f1418b41d770a9d.bindPopup(popup_b1126520cf0dfc2077bcce78456adf22)
+        ;
+
+        
+    
+    
+            marker_471e81b5393478292f1418b41d770a9d.bindTooltip(
+                `<div>
+                     Crime Prediction Area
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

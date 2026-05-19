@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spatio-Temporal Crime Prediction</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <a href="/login" class="floating-login-btn">
+    LOGIN
+  </a>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <span>
+      SPATIO-TEMPORAL CRIME ANALYSIS ACTIVE • AI PREDICTION ENGINE RUNNING • LIVE MONITORING ENABLED • HIGH RISK ZONE TRACKING ACTIVE •
+    </span>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status-bar">
+    SYSTEM STATUS: ONLINE • MODEL ACTIVE • DATA STREAM LIVE • LATENCY &lt; 120ms
+  </div>
+
+  <!-- TITLE -->
+  <div class="title">
+
+    <div class="radar">
+      <div class="radar-scan"></div>
+      <div class="radar-dot"></div>
+    </div>
+
+    <h1>CRIME PREDICTION SYSTEM</h1>
+    <p>Spatio-Temporal Crime Prediction Dashboard</p>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <h2>ABOUT THIS SYSTEM</h2>
+
+    <p style="line-height:1.7; color:#cbd5e1; margin-top:10px;">
+      This system is a <b>Spatio-Temporal Crime Prediction Dashboard</b>
+      designed to analyze crime patterns using Machine Learning techniques.
+    </p>
+
+    <p style="line-height:1.7; color:#cbd5e1; margin-top:10px;">
+      It uses features such as <b>location (latitude, longitude),
+      time (year, month, day, hour), and district</b>
+      to predict the most likely type of crime in a given area.
+    </p>
+
+    <p style="line-height:1.7; color:#cbd5e1; margin-top:10px;">
+      The model used is <b>Random Forest Classifier</b>,
+      chosen because it performs well on:
+      <br>✔ Non-linear data
+      <br>✔ Mixed numerical features
+      <br>✔ High accuracy in classification tasks
+    </p>
+
+    <p style="line-height:1.7; color:#cbd5e1; margin-top:10px;">
+      The dashboard also visualizes crime distribution and hotspot patterns
+      to help understand high-risk zones and improve decision-making.
+    </p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+
+    <!-- LEFT -->
+    <div class="card">
+
+      <h2 class="red-text center">Crime Prediction</h2>
+
+      <form action="/predict" method="post" class="prediction-form" id="predictionForm">
+
+<!-- LATITUDE -->
+
+<input type="number"
+       step="any"
+       name="latitude"
+       id="latitude"
+       placeholder="Latitude (41.6 to 42.05)"
+       required>
+
+<small id="latitudeError"
+       style="color:red; display:none;">
+    Enter valid Chicago latitude
+</small>
+
+<!-- LONGITUDE -->
+
+<input type="number"
+       step="any"
+       name="longitude"
+       id="longitude"
+       placeholder="Longitude (-87.94 to -87.50)"
+       required>
+
+<small id="longitudeError"
+       style="color:red; display:none;">
+    Enter valid Chicago longitude
+</small>
+
+<!-- YEAR -->
+
+<input type="number"
+       name="year"
+       id="year"
+       placeholder="Year"
+       min="2000"
+       max="2035"
+       required>
+
+<!-- MONTH -->
+
+<input type="number"
+       name="month"
+       id="month"
+       placeholder="Month (1-12)"
+       min="1"
+       max="12"
+       required>
+
+<small id="monthError"
+       style="color:red; display:none;">
+    Invalid Month (1-12 only)
+</small>
+
+<!-- DAY -->
+
+<input type="number"
+       name="day"
+       id="day"
+       placeholder="Day"
+       min="1"
+       max="31"
+       required>
+
+<small id="dayError"
+       style="color:red; display:none;">
+    Invalid Day
+</small>
+
+<!-- HOUR -->
+
+<input type="number"
+       name="hour"
+       id="hour"
+       placeholder="Hour (0-23)"
+       min="0"
+       max="23"
+       required>
+
+<small id="hourError"
+       style="color:red; display:none;">
+    Invalid Hour (0-23 only)
+</small>
+
+<button type="submit">
+    RUN ANALYSIS
+</button>
+
+</form>
+
+      {% if prediction_text %}
+      <div class="prediction">
+        <h3>{{ prediction_text }}</h3>
+        <p>Confidence: {{ confidence }}%</p>
+        <div id="riskBadge" class="risk-badge"></div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card">
+
+      <h2 class="red-text">INSIGHTS DASHBOARD</h2>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h3 class="red-text">Model</h3>
+          <p>Random Forest</p>
+        </div>
+
+        <div class="stat-box">
+          <h3 class="red-text">Accuracy</h3>
+          <p>85%</p>
+        </div>
+
+        <div class="stat-box">
+          <h3 class="red-text">Features</h3>
+          <p>7</p>
+          <small class="feature-text">
+            District, Latitude, Longitude, Year, Month, Day, Hour
+          </small>
+        </div>
+
+        <div class="stat-box">
+          <h3 class="red-text">Type</h3>
+          <p>Spatio-Temporal</p>
+          <small class="feature-text">
+            Combines location + time patterns to predict crimes
+          </small>
+        </div>
+
+      </div>
+
+      <canvas id="crimeChart"></canvas>
+
+      <p class="note">
+        AI analyzes historical crime patterns to identify dominant crime categories and trends.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- LIVE NEWS -->
+  <div class="card news-card-container">
+
+    <h2 class="red-text center">LIVE CRIME NEWS FEED</h2>
+
+    <div id="newsSlider" class="news-slider">
+
+      <div class="news-item active">
+        Loading live Chicago crime news...
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- HEATMAP -->
+  <div class="full-width card">
+
+    <h2 class="red-text center">LIVE CRIME HEATMAP</h2>
+
+    <p class="note">
+      Heatmap visualizes geographic crime intensity and hotspot clustering.
+    </p>
+
+    <div style="text-align:center; margin-bottom:15px;">
+      <button onclick="showHeatmap()" class="map-btn">Show Heatmap</button>
+      <button onclick="showPredictionMap()" class="map-btn">Show Prediction Map</button>
+    </div>
+
+    <div id="mapMessage" class="note" style="margin-bottom:15px;">
+      Run crime analysis to view prediction map.
+    </div>
+
+    <iframe id="crimeFrame" src="/static/crime_hotspot_map.html"></iframe>
+
+    <div id="mapPredictionBox" class="prediction" style="display:none; margin-top:20px;">
+      <h3 id="mapCrimeText"></h3>
+      <p id="mapConfidence"></p>
+      <p id="mapDistrict"></p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Spatio-Temporal CRIME ANALYTICS SYSTEM © 2026</p>
+    <p style="color:#38bdf8;">
+      Developed by: Purva Ghadge
+    </p>
+  </footer>
+
+  <!-- FLASK VARIABLES -->
+ <script>
+
+window.labels =
+JSON.parse('{{ labels | tojson | safe }}' || '[]');
+
+window.values =
+JSON.parse('{{ values | tojson | safe }}' || '[]');
+
+window.confidence =
+Number('{{ confidence | default(0) }}');
+
+window.predictionAvailable =
+'{{ prediction_text|default("") }}' !== "";
+
+</script>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

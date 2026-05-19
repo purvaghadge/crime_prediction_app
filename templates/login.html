@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crime System Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+    
+    <a href="/" class="back-btn">
+    ← BACK
+</a>
+
+<div class="login-container">
+
+    <div class="radar"></div>
+
+    <h1>CRIME DATABASE ACCESS</h1>
+
+    <form action="/login" method="POST">
+
+        <input type="text" name="username" placeholder="Username" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">LOGIN</button>
+
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+<footer>
+    <p>Spatio-Temporal CRIME ANALYTICS SYSTEM © 2026</p>
+
+    <p style="color:#38bdf8;">
+        Developed by: Purva Ghadge
+    </p>
+</footer>   
+
+</body>
+</html>
